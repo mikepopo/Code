@@ -29,16 +29,24 @@
 
 # 第4题：商品结算系统
 #输入商品名称、商品单价、购买数量和付款金额，计算总金额和找零金额。
-name = input("请输入商品名称：")
-price = float(input("请输入商品单价："))
-num = int(input("请输入购买数量："))
-total = float(input("请输入付款金额："))
+# name = input("请输入商品名称：")
+# price = float(input("请输入商品单价："))
+# num = int(input("请输入购买数量："))
+# total = float(input("请输入付款金额："))
+#
+# print("="*20)
+# print(f"商品名称：{name}")
+# print(f"商品单价为：{price:.2f}")
+# print(f"购买数量为：{num}")
+# print(f"商品总价：{price*num:.2f}")
+# print(f"付款金额：{total}")
+# print(f"找零金额{total-price*num:.2f}")
+# print("="*20)
 
-print("="*20)
-print(f"商品名称：{name}")
-print(f"商品单价为：{price:.2f}")
-print(f"购买数量为：{num}")
-print(f"商品总价：{price*num:.2f}")
-print(f"付款金额：{total}")
-print(f"找零金额{total-price*num:.2f}")
-print("="*20)
+#第5题：判断闰年
+#输入一个年份，判断该年份是否为闰年。
+year = int(input("输入一个年份："))
+if year % 400 == 0 or (year % 4 == 0 and year % 100 !=0):
+    print(f"{year}年是闰年")
+else:
+    print(f"{year}年不是闰年")
