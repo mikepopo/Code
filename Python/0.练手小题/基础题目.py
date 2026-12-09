@@ -50,3 +50,70 @@ if year % 400 == 0 or (year % 4 == 0 and year % 100 !=0):
     print(f"{year}年是闰年")
 else:
     print(f"{year}年不是闰年")
+
+#第6题：三个数字排序
+#输入三个数字，将它们按照从小到大的顺序输出。
+a = int(input("请输入第一个数字："))
+b = int(input("请输入第二个数字："))
+c = int(input("请输入第三个数字："))
+max = c if c>(a if a>b else b) else (a if a>b else b)
+min = c if c<(a if a<b else b) else (a if a<b else b)
+mid = a+b+c-max-min
+
+# 只使用条件判断和变量交换进行排序
+if a > b:
+    a, b = b, a
+
+if a > c:
+    a, c = c, a
+
+if b > c:
+    b, c = c, b
+
+print(f"排序结果：{min}<{mid}<{max}")
+print(f"排序结果：{a}<{b}<{c}")
+
+
+#第7题：判断三角形类型
+#输入三条边的长度，判断能否构成三角形。如果能够构成三角形，进一步判断其类型。
+#需要区分等边三角形、等腰三角形、普通三角形，以及是否为直角三角形。
+a = int(input("请输入第一条边："))
+b = int(input("请输入第二条边："))
+c = int(input("请输入第三条边："))
+
+if a > 0 and b > 0 and c > 0 and a + b > c and a + c > b and b + c > a:
+    print("可以构成三角形")
+    if a == b or a == c or b==c:
+        print("类型：普通三角形")
+    if a*a+b*b==c*c or b*b+c*c==a*a or a*a+c*c==b*b:
+        print("类型：直角三角形")
+else:
+    print("构不成三角形")
+
+#第8题：简易计算器
+#输入两个数字和一个运算符，根据运算符进行相应的计算。
+a = float(input("请输入第一个数字："))
+sign = input("请输入运算符：")
+b = float(input("请输入第二个数字："))
+
+if sign == "+":
+    print(f"计算结果:{a}{sign}{b}={a+b}")
+elif sign == "-":
+    print(f"计算结果:{a}{sign}{b}={a-b}")
+elif sign == "*":
+    print(f"计算结果:{a}{sign}{b}={a*b}")
+elif sign == "/":
+    if b==0:
+        print("除数不能为0")
+    else:
+        print(f"计算结果:{a}{sign}{b}={a/b}")
+elif sign == "//":
+    if b==0:
+        print("除数不能为0")
+    else:
+        print(f"计算结果:{a}{sign}{b}={a//b}")
+elif sign == "%":
+    print(f"计算结果:{a}{sign}{b}={a%b}")
+
+elif sign == "**":
+    print(f"计算结果:{a}{sign}{b}={a**b}")
