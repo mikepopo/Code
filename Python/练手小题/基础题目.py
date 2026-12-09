@@ -15,4 +15,15 @@ s = total - h*3600 - m*60
 print(f"转换结果：{h}小时{m}分钟{s}秒")
 
 
+# 第3题：提取整数的各位数字
+# 输入一个三位正整数，分别输出其百位、十位、个位数字，并计算各位数字之和。
+num = int(input("输入一个三位正整数:"))
+ge = num % 10
+shi = num//10 %10
+bai = num//100 % 10
+print("百位：",bai)
+print("十位：",shi)
+print("个位：",ge)
+print("各位数字之和：",ge+shi+bai)
+print("反转后的整数：",ge*100+shi*10+bai)
 
