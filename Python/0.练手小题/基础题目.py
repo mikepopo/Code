@@ -117,3 +117,57 @@ elif sign == "%":
 
 elif sign == "**":
     print(f"计算结果:{a}{sign}{b}={a**b}")
+
+#第9题：阶梯电费计算
+number = float(input("请输入用电量："))
+if number <= 100:
+    fee = number * 0.5
+if 100<number <200:
+    fee = 100*0.5+(number-100)*0.75
+if number>= 200:
+    fee = 100*0.5+100*0.75+(number-200)*1
+
+# print(f"总电费：{fee}元")
+
+#第10题：数列求和
+#输入一个正整数 n，分别计算以下三个数列的和：
+n = int(input("请输入n："))
+sum1 = 0
+sum2 = 0
+sum3 = 0
+for i in range(1,n+1):
+    sum1+=i
+print(f"整数之和：{sum1}")
+
+for i in range(1,n+1):
+    sum2+=i*i
+print(f"平方之和：{sum2}")
+
+for i in range(1,n+1):
+    sum3+=1/i
+print(f"平方之和：{sum3}")
+
+#第11题：整数反转
+#输入一个非负整数，将其数字顺序反转，并统计该整数的位数。
+n = int(input("请输入整数:"))
+sum = 0
+flag = 0
+while n % 10 != 0:
+    flag += 1
+    m = n % 10
+    sum=sum*10+m
+    n = n//10
+print(f"整数位数：{flag}")
+print(f"反转结果：{sum}")
+
+#第12题：寻找水仙花数
+#水仙花数是指一个三位数，其各位数字的立方和等于它本身。
+for i in range(100,1000):
+    ge = i%10
+    shi = i//10%10
+    bai = i//100%10
+    if i == ge**3 + shi**3 + bai**3:
+        print(i)
+
+#第13题：寻找最大公约数和最小公倍数
+#输入两个正整数，计算它们的最大公约数和最小公倍数。
