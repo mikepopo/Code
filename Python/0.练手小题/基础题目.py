@@ -171,3 +171,67 @@ for i in range(100,1000):
 
 #第13题：寻找最大公约数和最小公倍数
 #输入两个正整数，计算它们的最大公约数和最小公倍数。
+a = int(input("请输入第一个整数："))
+b = int(input("请输入第二个整数："))
+
+if a > b:
+    a,b = b,a
+
+def result1(a,b):
+    for i in range(1,b+1):
+        if (a*i)%b == 0:
+            print(a*i)
+            break
+def result2(a,b):
+    while a % b !=0:
+        a,b = b,a % b
+    else:
+        print(b)
+
+result1(a,b)
+result2(a,b)
+
+#第14题：用户登录系统
+#假设正确的用户名为 admin，密码为 123456。
+user = "admin"
+password = "123456"
+
+
+
+for i in range(1,4):
+    admin_user = input("请输入用户名：")
+    admin_password = input("请输入密码：")
+    if user == admin_user and password == admin_password :
+        print("登录成功，欢迎使用系统！")
+        break
+    else:
+        print(f"登录失败，剩余{3-i}次机会！")
+else:
+    print("连续三次失败,锁定账户")
+
+
+#第15题：打印星号图形
+#输入一个正整数 n，打印以下四种图形。
+#图形一：直角三角形
+n = int(input("请输入一个正整数:"))
+for i in range(1,n+1):
+    print("*"*i)
+
+# 图形二：倒三角形
+
+for i in range(1,n+1):
+    print("*"*(n+1-i))
+
+#图形三：等腰三角形
+for i in range(1,n+1):
+    print(" "*(n-i),end="")
+    print("*"*(2*(i-1)+1))
+
+#图形四：菱形
+for i in range(1,n+1):
+    print(" "*(n-i),end="")
+    print("*"*(2*(i-1)+1))
+for i in range(1,n):
+    print(" "*i,end="")
+    print("*"*(2*(n-i)-1))
+
